@@ -3,1093 +3,1181 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>더테이블교회 | The Table Church</title>
-
+  <title>미션허브교회 | Mission Hub Church</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
 
   <style>
-    :root {
-      --ink: #111111;
-      --paper: #f4efe4;
-      --white: #fffdf7;
-      --muted: #6c665e;
-      --red: #c83e2d;
-      --blue: #1e3d59;
-      --line: rgba(17, 17, 17, 0.22);
-      --heavy: #111111;
-      --shadow: 12px 12px 0 #111111;
+    :root{
+      --bg:#030712;
+      --panel:#07111f;
+      --panel2:#0b1728;
+      --line:rgba(125,211,252,.18);
+      --line2:rgba(255,255,255,.10);
+      --text:#eaf6ff;
+      --muted:#8ea3b7;
+      --cyan:#67e8f9;
+      --blue:#60a5fa;
+      --lime:#bef264;
+      --amber:#fbbf24;
+      --pink:#f472b6;
+      --red:#fb7185;
+      --grid:rgba(103,232,249,.08);
+      --shadow:0 30px 90px rgba(0,0,0,.45);
+      --radius:28px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Pretendard, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--paper);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    .page-frame {
-      width: min(1440px, calc(100% - 28px));
-      margin: 14px auto;
-      border: 2px solid var(--heavy);
-      background: var(--white);
-      min-height: calc(100vh - 28px);
-      position: relative;
-    }
-
-    .topline {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: var(--white);
-      border-bottom: 2px solid var(--heavy);
-    }
-
-    .masthead {
-      display: grid;
-      grid-template-columns: 220px 1fr 220px;
-      align-items: center;
-      min-height: 92px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .issue {
-      height: 100%;
-      display: grid;
-      place-items: center;
-      border-right: 1px solid var(--line);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 0.12em;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .brand {
-      text-align: center;
-      font-size: clamp(34px, 6vw, 76px);
-      line-height: 0.86;
-      letter-spacing: -0.095em;
-      font-weight: 950;
-      padding: 16px 8px;
-    }
-
-    .sunday {
-      height: 100%;
-      display: grid;
-      place-items: center;
-      border-left: 1px solid var(--line);
-      text-align: center;
-      font-weight: 950;
-      color: var(--red);
-      letter-spacing: -0.03em;
-    }
-
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      border-bottom: 2px solid var(--heavy);
-    }
-
-    .nav-row a {
-      padding: 14px 18px;
-      border-right: 1px solid var(--line);
-      font-size: 14px;
-      font-weight: 900;
-      transition: 0.18s ease;
-    }
-
-    .nav-row a:first-child {
-      border-left: 1px solid var(--line);
-    }
-
-    .nav-row a:hover {
-      background: var(--ink);
-      color: var(--white);
-    }
-
-    .hero {
-      min-height: 760px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      border-bottom: 2px solid var(--heavy);
-    }
-
-    .hero-left {
-      padding: clamp(28px, 5vw, 72px);
-      border-right: 2px solid var(--heavy);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Pretendard,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
       background:
-        linear-gradient(rgba(255,253,247,0.8), rgba(255,253,247,0.92)),
-        radial-gradient(circle at 20% 0%, rgba(200,62,45,0.18), transparent 32%);
+        radial-gradient(circle at 10% 0%,rgba(96,165,250,.25),transparent 30%),
+        radial-gradient(circle at 92% 12%,rgba(190,242,100,.14),transparent 28%),
+        radial-gradient(circle at 55% 100%,rgba(244,114,182,.13),transparent 32%),
+        var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      width: fit-content;
-      padding: 8px 10px;
-      border: 2px solid var(--heavy);
-      background: var(--red);
-      color: var(--white);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      font-weight: 950;
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:0;
+      background-image:
+        linear-gradient(var(--grid) 1px,transparent 1px),
+        linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+      background-size:38px 38px;
+      mask-image:radial-gradient(circle at center,black,transparent 82%);
     }
 
-    h1 {
-      margin: 36px 0 26px;
-      font-size: clamp(58px, 10vw, 138px);
-      line-height: 0.82;
-      letter-spacing: -0.12em;
-      font-weight: 950;
+    body::after{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:0;
+      pointer-events:none;
+      opacity:.05;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    .hero-copy {
-      max-width: 720px;
-      font-size: 20px;
-      line-height: 1.75;
-      color: #3a362f;
-      font-weight: 520;
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+
+    .shell{
+      position:relative;
+      z-index:1;
+      width:min(1280px,calc(100% - 28px));
+      margin:0 auto;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 34px;
+    .topbar{
+      position:fixed;
+      top:0;
+      left:0;
+      right:0;
+      z-index:80;
+      height:82px;
+      background:rgba(3,7,18,.78);
+      backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 15px 20px;
-      border: 2px solid var(--heavy);
-      background: var(--white);
-      font-weight: 950;
-      transition: 0.18s ease;
+    .topbar-inner{
+      width:min(1280px,calc(100% - 28px));
+      height:100%;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
     }
 
-    .btn.primary {
-      background: var(--ink);
-      color: var(--white);
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-shrink:0;
     }
 
-    .btn:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 6px 6px 0 var(--red);
+    .brand-mark{
+      position:relative;
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      color:#04111f;
+      font-weight:950;
+      background:linear-gradient(135deg,var(--cyan),var(--lime));
+      box-shadow:0 0 36px rgba(103,232,249,.34);
     }
 
-    .ticker {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      border: 2px solid var(--heavy);
-      margin-top: 42px;
-      background: var(--white);
+    .brand-mark::after{
+      content:"";
+      position:absolute;
+      inset:7px;
+      border:2px solid rgba(3,7,18,.45);
+      border-radius:12px;
     }
 
-    .ticker b {
-      padding: 14px;
-      border-right: 2px solid var(--heavy);
-      background: var(--ink);
-      color: var(--white);
-      font-size: 13px;
-      letter-spacing: 0.08em;
+    .brand-text b{
+      display:block;
+      font-size:22px;
+      line-height:1;
+      letter-spacing:-.065em;
     }
 
-    .ticker span {
-      padding: 14px;
-      overflow: hidden;
-      white-space: nowrap;
-      font-weight: 800;
-      color: var(--red);
+    .brand-text span{
+      display:block;
+      margin-top:4px;
+      color:var(--cyan);
+      font-size:10px;
+      letter-spacing:.18em;
+      font-weight:950;
     }
 
-    .hero-right {
-      display: grid;
-      grid-template-rows: 1fr auto;
-      min-width: 0;
+    .nav{
+      display:flex;
+      align-items:center;
+      gap:4px;
+      color:#c7d9e9;
+      font-size:14px;
+      font-weight:850;
     }
 
-    .cover-photo {
-      min-height: 560px;
+    .nav a{
+      padding:12px 12px;
+      border-radius:999px;
+      transition:.22s ease;
+      opacity:.78;
+    }
+
+    .nav a:hover,
+    .nav a.active{
+      opacity:1;
+      background:rgba(103,232,249,.1);
+      color:var(--cyan);
+    }
+
+    .status-pill{
+      display:flex;
+      align-items:center;
+      gap:9px;
+      padding:12px 16px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(7,17,31,.7);
+      color:#dffaff;
+      font-size:13px;
+      font-weight:950;
+      flex-shrink:0;
+    }
+
+    .live-dot{
+      width:9px;
+      height:9px;
+      border-radius:50%;
+      background:var(--lime);
+      box-shadow:0 0 0 8px rgba(190,242,100,.12),0 0 24px rgba(190,242,100,.7);
+    }
+
+    .menu-btn{
+      display:none;
+      border:1px solid var(--line);
+      background:rgba(103,232,249,.1);
+      color:var(--cyan);
+      border-radius:999px;
+      padding:12px 16px;
+      font-weight:950;
+      cursor:pointer;
+    }
+
+    .mobile-menu{
+      display:none;
+      position:fixed;
+      top:82px;
+      left:0;
+      right:0;
+      z-index:79;
+      padding:14px;
+      background:rgba(3,7,18,.96);
+      backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--line);
+    }
+
+    .mobile-menu.open{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:8px;
+    }
+
+    .mobile-menu a{
+      padding:15px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(103,232,249,.06);
+      font-weight:850;
+      color:#dffaff;
+      text-align:center;
+    }
+
+    .hero{
+      min-height:100vh;
+      padding:132px 0 58px;
+      display:grid;
+      grid-template-columns:.92fr 1.08fr;
+      gap:26px;
+      align-items:center;
+    }
+
+    .command-copy{
+      padding:24px 0;
+    }
+
+    .tag{
+      display:inline-flex;
+      width:fit-content;
+      align-items:center;
+      gap:10px;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background:rgba(7,17,31,.72);
+      color:var(--cyan);
+      font-size:13px;
+      letter-spacing:.12em;
+      font-weight:950;
+      box-shadow:0 18px 54px rgba(0,0,0,.18);
+    }
+
+    .tag::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--cyan);
+      box-shadow:0 0 0 7px rgba(103,232,249,.1);
+    }
+
+    h1{
+      margin:26px 0 24px;
+      font-size:clamp(56px,8.6vw,116px);
+      line-height:.86;
+      letter-spacing:-.11em;
+      font-weight:950;
+    }
+
+    .glow-text{
+      background:linear-gradient(135deg,#fff,var(--cyan),var(--lime));
+      -webkit-background-clip:text;
+      color:transparent;
+      text-shadow:0 0 45px rgba(103,232,249,.15);
+    }
+
+    .command-copy p{
+      max-width:620px;
+      margin:0;
+      color:var(--muted);
+      font-size:19px;
+      line-height:1.86;
+      letter-spacing:-.025em;
+      font-weight:520;
+    }
+
+    .hero-actions{
+      margin-top:34px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:16px 22px;
+      border-radius:999px;
+      font-weight:950;
+      transition:.23s ease;
+      border:1px solid var(--line);
+      background:rgba(103,232,249,.08);
+      color:var(--text);
+    }
+
+    .btn.primary{
+      border:0;
+      color:#04111f;
+      background:linear-gradient(135deg,var(--cyan),var(--lime));
+      box-shadow:0 18px 48px rgba(103,232,249,.22);
+    }
+
+    .btn:hover{
+      transform:translateY(-4px);
+    }
+
+    .mission-board{
+      position:relative;
+      min-height:680px;
+      border:1px solid var(--line);
+      border-radius:36px;
       background:
-        linear-gradient(180deg, rgba(17,17,17,0.05), rgba(17,17,17,0.42)),
-        url("https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1400&q=80") center/cover;
-      filter: grayscale(0.2) contrast(1.08);
+        radial-gradient(circle at 50% 44%,rgba(103,232,249,.13),transparent 28%),
+        linear-gradient(180deg,rgba(7,17,31,.92),rgba(5,11,22,.82));
+      box-shadow:var(--shadow);
+      overflow:hidden;
     }
 
-    .cover-caption {
-      border-top: 2px solid var(--heavy);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .mission-board::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(103,232,249,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(103,232,249,.08) 1px,transparent 1px);
+      background-size:26px 26px;
+      mask-image:radial-gradient(circle at center,black,transparent 78%);
     }
 
-    .caption-cell {
-      padding: 24px;
-      min-height: 150px;
-      border-right: 1px solid var(--line);
+    .orbit{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:440px;
+      height:440px;
+      transform:translate(-50%,-50%);
+      border:1px dashed rgba(103,232,249,.22);
+      border-radius:50%;
+      animation:rotate 34s linear infinite;
     }
 
-    .caption-cell:last-child {
-      border-right: 0;
+    .orbit.two{
+      width:600px;
+      height:600px;
+      border-color:rgba(190,242,100,.16);
+      animation-duration:46s;
+      animation-direction:reverse;
     }
 
-    .caption-cell small {
-      display: block;
-      color: var(--red);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      font-weight: 950;
-      margin-bottom: 12px;
+    @keyframes rotate{
+      to{transform:translate(-50%,-50%) rotate(360deg)}
     }
 
-    .caption-cell b {
-      display: block;
-      font-size: 28px;
-      line-height: 1;
-      letter-spacing: -0.06em;
-    }
-
-    .section {
-      border-bottom: 2px solid var(--heavy);
-      scroll-margin-top: 160px;
-    }
-
-    .section-header {
-      display: grid;
-      grid-template-columns: 260px 1fr;
-      border-bottom: 2px solid var(--heavy);
-    }
-
-    .section-number {
-      padding: 28px;
-      border-right: 2px solid var(--heavy);
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      font-weight: 950;
-      color: var(--red);
-    }
-
-    .section-title {
-      padding: 24px 28px;
-    }
-
-    .section-title h2 {
-      margin: 0;
-      font-size: clamp(38px, 6vw, 82px);
-      line-height: 0.9;
-      letter-spacing: -0.1em;
-      font-weight: 950;
-    }
-
-    .section-title p {
-      max-width: 760px;
-      margin: 16px 0 0;
-      color: var(--muted);
-      line-height: 1.8;
-      font-size: 17px;
-    }
-
-    .manifesto-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .manifesto-card {
-      min-height: 330px;
-      padding: 28px;
-      border-right: 1px solid var(--line);
-      background: var(--white);
-      transition: 0.18s ease;
-    }
-
-    .manifesto-card:last-child {
-      border-right: 0;
-    }
-
-    .manifesto-card:hover {
-      background: #f2eadc;
-    }
-
-    .manifesto-card span {
-      display: block;
-      color: var(--red);
-      font-size: 14px;
-      font-weight: 950;
-      margin-bottom: 80px;
-    }
-
-    .manifesto-card h3 {
-      margin: 0 0 12px;
-      font-size: 30px;
-      line-height: 1.02;
-      letter-spacing: -0.075em;
-      font-weight: 950;
-    }
-
-    .manifesto-card p {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.72;
-    }
-
-    .article-layout {
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      min-height: 620px;
-    }
-
-    .article-photo {
-      border-right: 2px solid var(--heavy);
+    .hub-center{
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:220px;
+      height:220px;
+      transform:translate(-50%,-50%);
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      text-align:center;
       background:
-        linear-gradient(180deg, rgba(17,17,17,0.02), rgba(17,17,17,0.32)),
-        url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80") center/cover;
-      filter: grayscale(0.15);
+        radial-gradient(circle at 32% 22%,rgba(255,255,255,.16),transparent 35%),
+        linear-gradient(135deg,rgba(103,232,249,.25),rgba(190,242,100,.18));
+      border:1px solid rgba(103,232,249,.34);
+      box-shadow:0 0 90px rgba(103,232,249,.18);
     }
 
-    .article-copy {
-      padding: clamp(32px, 5vw, 70px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .hub-center b{
+      font-size:34px;
+      line-height:.96;
+      letter-spacing:-.075em;
     }
 
-    .pullquote {
-      font-size: clamp(36px, 5.4vw, 76px);
-      line-height: 1.02;
-      letter-spacing: -0.095em;
-      font-weight: 950;
-      margin-bottom: 26px;
+    .node{
+      position:absolute;
+      width:160px;
+      min-height:110px;
+      padding:18px;
+      border-radius:24px;
+      background:rgba(3,7,18,.68);
+      border:1px solid var(--line);
+      backdrop-filter:blur(18px);
+      box-shadow:0 18px 54px rgba(0,0,0,.25);
     }
 
-    .article-copy p {
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.9;
-      max-width: 720px;
+    .node small{
+      display:block;
+      color:var(--cyan);
+      font-size:11px;
+      letter-spacing:.13em;
+      font-weight:950;
+      margin-bottom:10px;
     }
 
-    .pastor {
-      display: grid;
-      grid-template-columns: 0.75fr 1.25fr;
-      min-height: 660px;
+    .node b{
+      display:block;
+      font-size:20px;
+      letter-spacing:-.05em;
+      line-height:1.1;
     }
 
-    .pastor-photo {
-      border-right: 2px solid var(--heavy);
+    .node span{
+      display:block;
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .n1{left:8%;top:12%}
+    .n2{right:7%;top:18%}
+    .n3{left:10%;bottom:12%}
+    .n4{right:8%;bottom:13%}
+    .n5{left:50%;bottom:4%;transform:translateX(-50%)}
+
+    .metrics{
+      position:absolute;
+      left:24px;
+      right:24px;
+      top:24px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:10px;
+    }
+
+    .metric{
+      padding:14px;
+      border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .metric b{
+      display:block;
+      color:var(--lime);
+      font-size:22px;
+      letter-spacing:-.05em;
+    }
+
+    .metric span{
+      display:block;
+      color:var(--muted);
+      font-size:12px;
+      margin-top:3px;
+      font-weight:700;
+    }
+
+    .section{
+      padding:92px 0;
+      scroll-margin-top:100px;
+    }
+
+    .section-head{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:38px;
+      align-items:end;
+      margin-bottom:32px;
+    }
+
+    .eyebrow{
+      color:var(--cyan);
+      font-size:13px;
+      letter-spacing:.16em;
+      font-weight:950;
+    }
+
+    h2{
+      margin:10px 0 0;
+      font-size:clamp(38px,5.8vw,72px);
+      line-height:.94;
+      letter-spacing:-.09em;
+    }
+
+    .lead{
+      color:var(--muted);
+      line-height:1.86;
+      font-size:17px;
+      margin:0;
+      font-weight:520;
+    }
+
+    .grid-cards{
+      display:grid;
+      grid-template-columns:1.15fr .85fr .85fr;
+      grid-auto-rows:minmax(260px,auto);
+      gap:16px;
+    }
+
+    .data-card{
+      position:relative;
+      overflow:hidden;
+      padding:28px;
+      border-radius:28px;
+      background:rgba(7,17,31,.72);
+      border:1px solid var(--line);
+      box-shadow:0 20px 70px rgba(0,0,0,.25);
+      transition:.25s ease;
+    }
+
+    .data-card::after{
+      content:"";
+      position:absolute;
+      right:-80px;
+      bottom:-80px;
+      width:200px;
+      height:200px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(103,232,249,.18),transparent 70%);
+    }
+
+    .data-card.big{grid-row:span 2}
+    .data-card.wide{grid-column:span 2}
+
+    .data-card:hover{
+      transform:translateY(-7px);
+      background:rgba(11,23,40,.86);
+      border-color:rgba(103,232,249,.34);
+    }
+
+    .card-icon{
+      width:60px;
+      height:60px;
+      border-radius:22px;
+      display:grid;
+      place-items:center;
+      background:rgba(103,232,249,.1);
+      border:1px solid var(--line);
+      font-size:28px;
+      margin-bottom:34px;
+    }
+
+    .data-card h3{
+      margin:0 0 12px;
+      font-size:28px;
+      letter-spacing:-.065em;
+    }
+
+    .data-card p{
+      position:relative;
+      z-index:1;
+      margin:0;
+      color:var(--muted);
+      line-height:1.74;
+    }
+
+    .timeline{
+      display:grid;
+      gap:14px;
+    }
+
+    .timeline-row{
+      display:grid;
+      grid-template-columns:150px 1fr 220px;
+      align-items:center;
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:rgba(7,17,31,.72);
+      overflow:hidden;
+      transition:.22s ease;
+    }
+
+    .timeline-row:hover{
+      transform:translateX(8px);
+      border-color:rgba(190,242,100,.32);
+    }
+
+    .timeline-row > div{
+      padding:24px 26px;
+      border-right:1px solid var(--line);
+    }
+
+    .timeline-row > div:last-child{border-right:0}
+
+    .day{
+      color:var(--cyan);
+      font-size:24px;
+      font-weight:950;
+    }
+
+    .event-name{
+      font-size:28px;
+      letter-spacing:-.06em;
+      font-weight:950;
+    }
+
+    .time{
+      text-align:right;
+      color:var(--lime);
+      font-size:20px;
+      font-weight:950;
+    }
+
+    .pastor-grid{
+      display:grid;
+      grid-template-columns:.8fr 1.2fr;
+      gap:20px;
+      align-items:stretch;
+    }
+
+    .pastor-photo{
+      min-height:600px;
+      border-radius:34px;
       background:
-        linear-gradient(180deg, rgba(17,17,17,0.02), rgba(17,17,17,0.3)),
+        linear-gradient(180deg,rgba(3,7,18,.02),rgba(3,7,18,.5)),
         url("https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1000&q=80") center/cover;
-      filter: grayscale(0.2) contrast(1.05);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      filter:saturate(.85) contrast(1.05);
     }
 
-    .pastor-text {
-      padding: clamp(34px, 5vw, 72px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .pastor-panel{
+      padding:44px;
+      border-radius:34px;
+      background:rgba(7,17,31,.72);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
     }
 
-    .pastor-text p {
-      max-width: 760px;
-      color: var(--muted);
-      line-height: 1.9;
-      font-size: 18px;
+    .quote{
+      font-size:clamp(34px,5vw,68px);
+      line-height:1.04;
+      letter-spacing:-.09em;
+      margin:0 0 24px;
     }
 
-    .sign {
-      margin-top: 26px;
-      font-size: 24px;
-      font-weight: 950;
-      color: var(--red);
+    .pastor-panel p{
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.9;
     }
 
-    .worship-board {
-      display: grid;
-      border-top: 0;
+    .sign{
+      margin-top:26px;
+      color:var(--cyan);
+      font-weight:950;
+      font-size:24px;
     }
 
-    .worship-row {
-      display: grid;
-      grid-template-columns: 160px 1fr 240px;
-      border-bottom: 1px solid var(--line);
-      align-items: center;
+    .media-grid{
+      display:grid;
+      grid-template-columns:1.35fr .65fr;
+      gap:18px;
     }
 
-    .worship-row:last-child {
-      border-bottom: 0;
+    .youtube{
+      aspect-ratio:16/9;
+      border-radius:30px;
+      overflow:hidden;
+      background:#000;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
     }
 
-    .worship-row > div {
-      padding: 26px 30px;
-      border-right: 1px solid var(--line);
+    .youtube iframe{
+      width:100%;
+      height:100%;
+      border:0;
     }
 
-    .worship-row > div:last-child {
-      border-right: 0;
+    .notice-list{
+      display:grid;
+      gap:12px;
     }
 
-    .day {
-      color: var(--red);
-      font-size: 26px;
-      font-weight: 950;
+    .notice{
+      display:block;
+      padding:20px;
+      border-radius:24px;
+      background:rgba(7,17,31,.72);
+      border:1px solid var(--line);
+      transition:.22s ease;
     }
 
-    .worship-name {
-      font-size: 34px;
-      letter-spacing: -0.075em;
-      font-weight: 950;
+    .notice:hover{
+      transform:translateY(-5px);
+      border-color:rgba(103,232,249,.34);
     }
 
-    .time {
-      text-align: right;
-      font-size: 22px;
-      color: var(--blue);
-      font-weight: 950;
+    .notice small{
+      display:block;
+      color:var(--cyan);
+      font-size:12px;
+      letter-spacing:.12em;
+      font-weight:950;
+      margin-bottom:8px;
     }
 
-    .media-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      min-height: 520px;
+    .notice b{
+      display:block;
+      font-size:20px;
+      letter-spacing:-.05em;
+      line-height:1.15;
     }
 
-    .youtube {
-      border-right: 2px solid var(--heavy);
-      background: #111;
-      aspect-ratio: 16 / 9;
-      min-height: 520px;
+    .location-grid{
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
     }
 
-    .youtube iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .map{
+      min-height:460px;
+      border-radius:30px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      background:#111;
     }
 
-    .notice-board {
-      display: grid;
+    .map iframe{
+      width:100%;
+      height:100%;
+      border:0;
     }
 
-    .notice {
-      display: block;
-      padding: 26px;
-      border-bottom: 1px solid var(--line);
-      transition: 0.18s ease;
+    .contact-card{
+      padding:36px;
+      border-radius:30px;
+      background:
+        radial-gradient(circle at 100% 0%,rgba(190,242,100,.15),transparent 34%),
+        rgba(7,17,31,.78);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
     }
 
-    .notice:last-child {
-      border-bottom: 0;
+    .contact-card h3{
+      margin:0 0 16px;
+      font-size:40px;
+      letter-spacing:-.08em;
+      line-height:.96;
     }
 
-    .notice:hover {
-      background: #f2eadc;
+    .contact-card p{
+      color:var(--muted);
+      line-height:1.86;
     }
 
-    .notice small {
-      display: block;
-      color: var(--red);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      font-weight: 950;
-      margin-bottom: 12px;
+    footer{
+      padding:52px 0 70px;
+      text-align:center;
+      color:var(--muted);
     }
 
-    .notice b {
-      display: block;
-      font-size: 23px;
-      letter-spacing: -0.055em;
-      line-height: 1.15;
+    footer b{
+      color:var(--text);
+      font-size:22px;
+      letter-spacing:-.04em;
     }
 
-    .location-layout {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      min-height: 560px;
+    .reveal{
+      opacity:0;
+      transform:translateY(24px);
+      transition:.72s ease;
     }
 
-    .map {
-      border-right: 2px solid var(--heavy);
-      background: #ddd;
+    .reveal.show{
+      opacity:1;
+      transform:translateY(0);
     }
 
-    .map iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .location-copy {
-      padding: clamp(34px, 5vw, 64px);
-      background: var(--ink);
-      color: var(--white);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .location-copy h3 {
-      margin: 0 0 18px;
-      font-size: clamp(42px, 5vw, 70px);
-      line-height: 0.95;
-      letter-spacing: -0.09em;
-    }
-
-    .location-copy p {
-      color: rgba(255,255,255,0.72);
-      line-height: 1.86;
-      font-size: 17px;
-    }
-
-    .location-copy .btn {
-      width: fit-content;
-      background: var(--white);
-      color: var(--ink);
-      margin-top: 18px;
-    }
-
-    footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-top: 2px solid var(--heavy);
-      background: var(--ink);
-      color: rgba(255,255,255,0.74);
-    }
-
-    footer div {
-      padding: 34px;
-      border-right: 1px solid rgba(255,255,255,0.18);
-      line-height: 1.7;
-    }
-
-    footer div:last-child {
-      border-right: 0;
-      text-align: right;
-    }
-
-    footer b {
-      color: var(--white);
-      font-size: 24px;
-      letter-spacing: -0.05em;
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: 0.68s ease;
-    }
-
-    .reveal.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .mobile-menu-btn {
-      display: none;
-    }
-
-    @media (max-width: 1020px) {
-      .page-frame {
-        width: calc(100% - 16px);
-        margin: 8px auto;
-      }
-
-      .masthead {
-        grid-template-columns: 1fr auto;
-        min-height: 82px;
-      }
-
-      .issue,
-      .sunday {
-        display: none;
-      }
-
-      .brand {
-        text-align: left;
-        padding-left: 18px;
-        font-size: 34px;
-      }
-
-      .mobile-menu-btn {
-        display: block;
-        margin-right: 14px;
-        border: 2px solid var(--ink);
-        background: var(--white);
-        padding: 10px 14px;
-        font-weight: 950;
-      }
-
-      .nav-row {
-        display: none;
-      }
-
-      .nav-row.open {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .nav-row.open a {
-        border-bottom: 1px solid var(--line);
-        text-align: center;
-      }
+    @media(max-width:1050px){
+      .nav,.status-pill{display:none}
+      .menu-btn{display:block}
 
       .hero,
-      .article-layout,
-      .pastor,
-      .media-layout,
-      .location-layout {
-        grid-template-columns: 1fr;
+      .section-head,
+      .pastor-grid,
+      .media-grid,
+      .location-grid{
+        grid-template-columns:1fr;
       }
 
-      .hero-left,
-      .article-photo,
-      .pastor-photo,
-      .youtube,
-      .map {
-        border-right: 0;
-        border-bottom: 2px solid var(--heavy);
+      .mission-board{min-height:720px}
+
+      .grid-cards{
+        grid-template-columns:1fr 1fr;
       }
 
-      .manifesto-grid {
-        grid-template-columns: 1fr 1fr;
+      .data-card.big,
+      .data-card.wide{
+        grid-row:auto;
+        grid-column:auto;
       }
 
-      .manifesto-card:nth-child(2) {
-        border-right: 0;
-      }
-
-      .manifesto-card:nth-child(1),
-      .manifesto-card:nth-child(2) {
-        border-bottom: 1px solid var(--line);
-      }
-
-      .cover-photo {
-        min-height: 460px;
-      }
-
-      .article-photo,
-      .pastor-photo {
-        min-height: 460px;
-      }
-
-      .youtube {
-        min-height: auto;
-      }
+      .pastor-photo{min-height:480px}
     }
 
-    @media (max-width: 640px) {
-      .brand {
-        font-size: 26px;
+    @media(max-width:680px){
+      .topbar{height:74px}
+      .topbar-inner{height:74px}
+      .mobile-menu{top:74px;grid-template-columns:1fr}
+      .mobile-menu.open{grid-template-columns:1fr}
+
+      .brand-mark{width:40px;height:40px;border-radius:14px}
+      .brand-text b{font-size:18px}
+      .brand-text span{font-size:8px}
+
+      .hero{padding:116px 0 48px}
+      h1{font-size:56px}
+      h2{font-size:42px}
+      .command-copy p,.lead{font-size:16px}
+
+      .mission-board{min-height:780px;border-radius:26px}
+      .orbit{width:330px;height:330px}
+      .orbit.two{width:460px;height:460px}
+      .hub-center{width:170px;height:170px}
+      .hub-center b{font-size:26px}
+
+      .metrics{grid-template-columns:1fr;position:relative;left:auto;right:auto;top:auto;padding:16px}
+      .node{width:136px;padding:14px}
+      .n1{left:5%;top:26%}
+      .n2{right:5%;top:29%}
+      .n3{left:5%;bottom:16%}
+      .n4{right:5%;bottom:16%}
+      .n5{display:none}
+
+      .section{padding:70px 0}
+      .grid-cards{grid-template-columns:1fr}
+
+      .timeline-row{
+        grid-template-columns:1fr;
       }
 
-      h1 {
-        font-size: 58px;
+      .timeline-row > div{
+        border-right:0;
+        border-bottom:1px solid var(--line);
       }
 
-      .hero {
-        min-height: auto;
-      }
+      .timeline-row > div:last-child{border-bottom:0}
+      .time{text-align:left}
 
-      .hero-left {
-        padding: 28px;
-      }
-
-      .ticker {
-        grid-template-columns: 1fr;
-      }
-
-      .ticker b {
-        border-right: 0;
-        border-bottom: 2px solid var(--heavy);
-      }
-
-      .cover-caption {
-        grid-template-columns: 1fr;
-      }
-
-      .caption-cell {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .caption-cell:last-child {
-        border-bottom: 0;
-      }
-
-      .section-header {
-        grid-template-columns: 1fr;
-      }
-
-      .section-number {
-        border-right: 0;
-        border-bottom: 2px solid var(--heavy);
-      }
-
-      .manifesto-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .manifesto-card {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .manifesto-card:last-child {
-        border-bottom: 0;
-      }
-
-      .manifesto-card span {
-        margin-bottom: 50px;
-      }
-
-      .worship-row {
-        grid-template-columns: 1fr;
-      }
-
-      .worship-row > div {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .worship-row > div:last-child {
-        border-bottom: 0;
-      }
-
-      .time {
-        text-align: left;
-      }
-
-      footer {
-        grid-template-columns: 1fr;
-      }
-
-      footer div,
-      footer div:last-child {
-        text-align: left;
-        border-right: 0;
-        border-bottom: 1px solid rgba(255,255,255,0.18);
-      }
-
-      footer div:last-child {
-        border-bottom: 0;
-      }
+      .pastor-panel,.contact-card{padding:28px}
+      .map{min-height:340px}
     }
   </style>
 </head>
 
 <body>
-  <div class="page-frame">
-    <header class="topline">
-      <div class="masthead">
-        <div class="issue">
-          VOL. 2026<br>
-          THE TABLE WEEKLY
-        </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">M</span>
+        <span class="brand-text">
+          <b>미션허브교회</b>
+          <span>MISSION HUB CHURCH</span>
+        </span>
+      </a>
 
-        <a href="#home" class="brand">더테이블교회</a>
-
-        <button class="mobile-menu-btn" type="button" onclick="toggleMenu()">MENU</button>
-
-        <div class="sunday">
-          SUNDAY<br>
-          11:00 AM
-        </div>
-      </div>
-
-      <nav class="nav-row" id="menu">
-        <a href="#about" onclick="closeMenu()">교회소개</a>
-        <a href="#vision" onclick="closeMenu()">교회비전</a>
-        <a href="#pastor" onclick="closeMenu()">담임목사</a>
-        <a href="#worship" onclick="closeMenu()">예배안내</a>
-        <a href="#media" onclick="closeMenu()">교회유튜브</a>
-        <a href="#notice" onclick="closeMenu()">공지사항</a>
-        <a href="#location" onclick="closeMenu()">오시는 길</a>
+      <nav class="nav">
+        <a href="#about">교회소개</a>
+        <a href="#vision">미션비전</a>
+        <a href="#pastor">담임목사</a>
+        <a href="#worship">예배안내</a>
+        <a href="#media">미디어</a>
+        <a href="#location">오시는 길</a>
       </nav>
-    </header>
 
-    <main>
-      <section class="hero" id="home">
-        <div class="hero-left">
-          <div class="reveal">
-            <span class="eyebrow">A CHURCH AROUND THE TABLE</span>
-            <h1>함께 앉아<br>은혜를<br>나누는 교회</h1>
-            <p class="hero-copy">
-              더테이블교회는 예배와 말씀, 식탁의 교제와 삶의 나눔을 통해
-              복음이 일상 속에서 살아 움직이도록 돕는 공동체입니다.
-            </p>
+      <div class="status-pill"><span class="live-dot"></span> SUNDAY 11:00 ONLINE</div>
+      <button class="menu-btn" type="button" onclick="toggleMenu()">메뉴</button>
+    </div>
+  </header>
 
-            <div class="hero-actions">
-              <a class="btn primary" href="#worship">예배 시간 보기</a>
-              <a class="btn" href="#location">처음 오셨나요?</a>
-            </div>
-          </div>
-
-          <div class="ticker reveal">
-            <b>THIS WEEK</b>
-            <span>주일예배 11:00 · 새가족 환영 모임 · 다음세대 예배 · 공동식탁 모임 안내</span>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="cover-photo"></div>
-          <div class="cover-caption">
-            <div class="caption-cell">
-              <small>NEXT WORSHIP</small>
-              <b>주일예배<br>오전 11:00</b>
-            </div>
-            <div class="caption-cell">
-              <small>SERMON</small>
-              <b>식탁에서<br>만나는 은혜</b>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="about">
-        <div class="section-header">
-          <div class="section-number">SECTION 01</div>
-          <div class="section-title">
-            <h2>교회소개</h2>
-            <p>
-              더테이블교회는 한 사람의 삶을 소중히 여기며, 예배와 말씀,
-              공동체의 식탁 안에서 하나님의 은혜를 함께 경험하는 교회입니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="manifesto-grid reveal">
-          <div class="manifesto-card">
-            <span>01</span>
-            <h3>예배의 식탁</h3>
-            <p>하나님의 임재 앞에 함께 앉아 예배하는 공동체입니다.</p>
-          </div>
-          <div class="manifesto-card">
-            <span>02</span>
-            <h3>말씀의 식탁</h3>
-            <p>성경의 진리가 오늘의 삶에 적용되도록 배우고 나눕니다.</p>
-          </div>
-          <div class="manifesto-card">
-            <span>03</span>
-            <h3>교제의 식탁</h3>
-            <p>처음 온 분도 편안히 머물 수 있는 환대의 문화를 세웁니다.</p>
-          </div>
-          <div class="manifesto-card">
-            <span>04</span>
-            <h3>섬김의 식탁</h3>
-            <p>지역과 이웃을 향해 복음의 사랑을 실제로 흘려보냅니다.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="vision">
-        <div class="section-header">
-          <div class="section-number">SECTION 02</div>
-          <div class="section-title">
-            <h2>교회비전</h2>
-            <p>
-              우리는 더 크고 화려한 교회보다, 더 깊고 따뜻한 교회를 꿈꿉니다.
-              예배의 은혜가 가정과 일터, 도시와 다음세대로 흘러가게 합니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="article-layout">
-          <div class="article-photo"></div>
-          <div class="article-copy reveal">
-            <div class="pullquote">
-              복음은 강단에서 시작되어 식탁과 일상으로 흘러갑니다.
-            </div>
-            <p>
-              더테이블교회는 주일의 감동에 머무르지 않고, 삶의 자리에서 복음을 살아내는
-              성도들을 세워갑니다. 가정에서, 학교에서, 일터에서, 지역사회에서 예수님의 사랑이
-              실제가 되도록 함께 기도하고 훈련합니다.
-            </p>
-            <div class="hero-actions">
-              <a class="btn primary" href="#worship">예배 안내</a>
-              <a class="btn" href="#media">설교 보기</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="pastor">
-        <div class="section-header">
-          <div class="section-number">SECTION 03</div>
-          <div class="section-title">
-            <h2>담임목사 인사말</h2>
-            <p>
-              더테이블교회 홈페이지를 방문해주신 여러분을 진심으로 환영합니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="pastor">
-          <div class="pastor-photo"></div>
-          <div class="pastor-text reveal">
-            <div class="pullquote">
-              “교회는 완벽한 사람들이 아니라, 은혜가 필요한 사람들이 함께 앉는 식탁입니다.”
-            </div>
-            <p>
-              이곳에서 예배의 기쁨을 회복하고, 말씀 안에서 삶의 방향을 발견하며,
-              공동체 안에서 다시 일어나는 은혜를 경험하시길 축복합니다.
-              더테이블교회는 여러분의 이야기를 환대하고 함께 걷겠습니다.
-            </p>
-            <div class="sign">담임목사 김테이블</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="worship">
-        <div class="section-header">
-          <div class="section-number">SECTION 04</div>
-          <div class="section-title">
-            <h2>예배안내</h2>
-            <p>
-              모든 예배는 누구에게나 열려 있습니다. 처음 방문하시는 분도 편안하게 함께하실 수 있습니다.
-            </p>
-          </div>
-        </div>
-
-        <div class="worship-board reveal">
-          <div class="worship-row">
-            <div class="day">SUN</div>
-            <div class="worship-name">주일 1부 예배</div>
-            <div class="time">오전 9:00</div>
-          </div>
-          <div class="worship-row">
-            <div class="day">SUN</div>
-            <div class="worship-name">주일 2부 예배</div>
-            <div class="time">오전 11:00</div>
-          </div>
-          <div class="worship-row">
-            <div class="day">WED</div>
-            <div class="worship-name">수요기도회</div>
-            <div class="time">오후 7:30</div>
-          </div>
-          <div class="worship-row">
-            <div class="day">DAWN</div>
-            <div class="worship-name">새벽기도회</div>
-            <div class="time">화-금 오전 5:30</div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="media">
-        <div class="section-header">
-          <div class="section-number">SECTION 05</div>
-          <div class="section-title">
-            <h2>교회유튜브 · 공지사항</h2>
-            <p>주일설교와 찬양, 교회 소식을 한 곳에서 확인하세요.</p>
-          </div>
-        </div>
-
-        <div class="media-layout reveal">
-          <div class="youtube">
-            <iframe src="https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw" allowfullscreen></iframe>
-          </div>
-
-          <div class="notice-board" id="notice">
-            <a href="#" class="notice">
-              <small>2026.04.27</small>
-              <b>새가족 환영 모임 안내</b>
-            </a>
-            <a href="#" class="notice">
-              <small>2026.04.20</small>
-              <b>공동식탁 모임 신청</b>
-            </a>
-            <a href="#" class="notice">
-              <small>2026.04.13</small>
-              <b>다음세대 여름수련회 신청</b>
-            </a>
-            <a href="#" class="notice">
-              <small>2026.04.06</small>
-              <b>주일 차량 운행 시간 변경</b>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="location">
-        <div class="section-header">
-          <div class="section-number">SECTION 06</div>
-          <div class="section-title">
-            <h2>오시는 길</h2>
-            <p>처음 방문하시는 분도 편안히 오실 수 있도록 안내합니다.</p>
-          </div>
-        </div>
-
-        <div class="location-layout">
-          <div class="map reveal">
-            <iframe src="https://maps.google.com/maps?q=Seoul%20Korea&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
-          </div>
-
-          <div class="location-copy reveal">
-            <h3>더테이블교회</h3>
-            <p>
-              주소: 서울특별시 은평구 은혜로 123<br>
-              전화: 02-123-4567<br>
-              이메일: church@example.com
-            </p>
-            <a class="btn" href="#worship">예배 시간 확인</a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div>
-        <b>더테이블교회</b><br>
-        The Table Church
-      </div>
-      <div>
-        Copyright © 2026 The Table Church.<br>
-        All rights reserved.
-      </div>
-    </footer>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about" onclick="toggleMenu()">교회소개</a>
+    <a href="#vision" onclick="toggleMenu()">미션비전</a>
+    <a href="#pastor" onclick="toggleMenu()">담임목사</a>
+    <a href="#worship" onclick="toggleMenu()">예배안내</a>
+    <a href="#media" onclick="toggleMenu()">미디어</a>
+    <a href="#location" onclick="toggleMenu()">오시는 길</a>
   </div>
 
+  <main class="shell">
+    <section class="hero" id="home">
+      <div class="command-copy reveal">
+        <span class="tag">MISSION CONTROL FOR THE GOSPEL</span>
+        <h1>
+          복음의 연결을<br>
+          도시 곳곳에<br>
+          <span class="glow-text">확장하다</span>
+        </h1>
+        <p>
+          미션허브교회는 예배, 말씀, 다음세대, 지역섬김이 하나의 선교 네트워크로 연결되는
+          미래형 공동체를 꿈꿉니다. 모이는 예배에서 흩어지는 삶까지 복음의 움직임을 만듭니다.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#worship">예배 입장하기</a>
+          <a class="btn" href="#about">미션 맵 보기</a>
+        </div>
+      </div>
+
+      <div class="mission-board reveal">
+        <div class="metrics">
+          <div class="metric"><b>11:00</b><span>주일예배</span></div>
+          <div class="metric"><b>04</b><span>미션 포인트</span></div>
+          <div class="metric"><b>LIVE</b><span>온라인 예배</span></div>
+        </div>
+
+        <div class="orbit"></div>
+        <div class="orbit two"></div>
+
+        <div class="hub-center">
+          <b>MISSION<br>HUB</b>
+        </div>
+
+        <div class="node n1">
+          <small>NODE 01</small>
+          <b>예배</b>
+          <span>하나님께 연결되는 중심</span>
+        </div>
+
+        <div class="node n2">
+          <small>NODE 02</small>
+          <b>말씀</b>
+          <span>삶의 방향을 세우는 기준</span>
+        </div>
+
+        <div class="node n3">
+          <small>NODE 03</small>
+          <b>다음세대</b>
+          <span>미래를 세우는 복음교육</span>
+        </div>
+
+        <div class="node n4">
+          <small>NODE 04</small>
+          <b>지역섬김</b>
+          <span>도시로 흘러가는 사랑</span>
+        </div>
+
+        <div class="node n5">
+          <small>NODE 05</small>
+          <b>온라인</b>
+          <span>영상과 소식으로 이어지는 교회</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">ABOUT NETWORK</div>
+          <h2>교회소개</h2>
+        </div>
+        <p class="lead">
+          미션허브교회는 예배당 안에만 머무는 공동체가 아니라, 가정과 일터와 학교와 지역사회로
+          복음의 연결을 확장하는 교회입니다.
+        </p>
+      </div>
+
+      <div class="grid-cards reveal">
+        <div class="data-card big">
+          <div class="card-icon">⛪</div>
+          <h3>예배 중심</h3>
+          <p>
+            모든 사역의 중심은 예배입니다. 하나님께 연결된 삶이 가정과 도시를 새롭게 한다고 믿습니다.
+          </p>
+        </div>
+
+        <div class="data-card">
+          <div class="card-icon">📡</div>
+          <h3>연결 공동체</h3>
+          <p>소그룹과 새가족 모임을 통해 처음 오신 분도 자연스럽게 연결됩니다.</p>
+        </div>
+
+        <div class="data-card">
+          <div class="card-icon">🧭</div>
+          <h3>삶의 방향</h3>
+          <p>말씀을 통해 매일의 선택과 관계, 일터의 방향을 다시 세웁니다.</p>
+        </div>
+
+        <div class="data-card wide" id="vision">
+          <div class="card-icon">🌍</div>
+          <h3>흩어지는 선교</h3>
+          <p>
+            주일에 모여 은혜를 받고, 주중에는 각자의 자리에서 복음을 살아내는
+            미션 라이프를 훈련합니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pastor">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">PASTOR MESSAGE</div>
+          <h2>담임목사 인사말</h2>
+        </div>
+        <p class="lead">
+          복음은 교회 안에서만 머물지 않고, 삶의 모든 영역으로 흘러가야 합니다.
+        </p>
+      </div>
+
+      <div class="pastor-grid">
+        <div class="pastor-photo reveal"></div>
+
+        <div class="pastor-panel reveal">
+          <div class="quote">
+            “교회는 세상과 단절된 공간이 아니라, 복음을 도시로 연결하는 허브입니다.”
+          </div>
+          <p>
+            미션허브교회를 방문해주신 여러분을 환영합니다.
+            이곳에서 예배의 기쁨을 회복하고, 말씀 안에서 삶의 방향을 발견하며,
+            공동체 안에서 다시 일어나는 은혜를 경험하시길 축복합니다.
+          </p>
+          <div class="sign">담임목사 김미션</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="worship">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">WORSHIP TIMELINE</div>
+          <h2>예배안내</h2>
+        </div>
+        <p class="lead">
+          모든 예배는 누구에게나 열려 있습니다. 현장과 온라인에서 함께 예배하실 수 있습니다.
+        </p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-row">
+          <div class="day">SUN</div>
+          <div class="event-name">주일 1부 예배</div>
+          <div class="time">오전 9:00</div>
+        </div>
+        <div class="timeline-row">
+          <div class="day">SUN</div>
+          <div class="event-name">주일 2부 예배</div>
+          <div class="time">오전 11:00</div>
+        </div>
+        <div class="timeline-row">
+          <div class="day">WED</div>
+          <div class="event-name">수요기도회</div>
+          <div class="time">오후 7:30</div>
+        </div>
+        <div class="timeline-row">
+          <div class="day">DAWN</div>
+          <div class="event-name">새벽기도회</div>
+          <div class="time">화-금 오전 5:30</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">MEDIA CENTER</div>
+          <h2>교회유튜브<br>공지사항</h2>
+        </div>
+        <p class="lead">
+          주일설교, 찬양, 교회 소식을 온라인 미션 센터에서 확인하세요.
+        </p>
+      </div>
+
+      <div class="media-grid reveal">
+        <div class="youtube">
+          <iframe src="https://www.youtube.com/embed/live_stream?channel=UC_x5XG1OV2P6uZZ5FSM9Ttw" allowfullscreen></iframe>
+        </div>
+
+        <div class="notice-list">
+          <a href="#" class="notice">
+            <small>2026.04.27</small>
+            <b>새가족 연결 모임 안내</b>
+          </a>
+          <a href="#" class="notice">
+            <small>2026.04.20</small>
+            <b>미션 소그룹 신청</b>
+          </a>
+          <a href="#" class="notice">
+            <small>2026.04.13</small>
+            <b>다음세대 여름수련회</b>
+          </a>
+          <a href="#" class="notice">
+            <small>2026.04.06</small>
+            <b>온라인 예배 안내</b>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">MISSION POINT</div>
+          <h2>오시는 길</h2>
+        </div>
+        <p class="lead">
+          처음 방문하시는 분도 편안히 오실 수 있도록 안내합니다.
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <div class="map reveal">
+          <iframe src="https://maps.google.com/maps?q=Seoul%20Korea&t=&z=13&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+
+        <div class="contact-card reveal">
+          <h3>미션허브교회</h3>
+          <p>
+            주소: 서울특별시 은평구 은혜로 123<br>
+            전화: 02-123-4567<br>
+            이메일: church@example.com
+          </p>
+          <div class="hero-actions">
+            <a href="#worship" class="btn primary">예배 시간 확인</a>
+            <a href="mailto:church@example.com" class="btn">문의하기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <b>미션허브교회</b><br>
+      Mission Hub Church · Copyright © 2026. All rights reserved.
+    </footer>
+  </main>
+
   <script>
-    function toggleMenu() {
-      document.getElementById("menu").classList.toggle("open");
+    function toggleMenu(){
+      document.getElementById("mobileMenu").classList.toggle("open");
     }
 
-    function closeMenu() {
-      document.getElementById("menu").classList.remove("open");
-    }
+    document.querySelectorAll(".mobile-menu a").forEach((link)=>{
+      link.addEventListener("click",()=>{
+        document.getElementById("mobileMenu").classList.remove("open");
+      });
+    });
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
           entry.target.classList.add("show");
         }
       });
-    }, { threshold: 0.12 });
+    },{threshold:0.12});
 
-    document.querySelectorAll(".reveal").forEach((el) => {
-      revealObserver.observe(el);
-    });
+    document.querySelectorAll(".reveal").forEach((el)=>revealObserver.observe(el));
+
+    const navLinks = document.querySelectorAll(".nav a");
+    const sections = document.querySelectorAll("main section[id]");
+
+    function setActiveNav(){
+      let current = "home";
+      sections.forEach((section)=>{
+        const rect = section.getBoundingClientRect();
+        if(rect.top <= window.innerHeight * 0.4 && rect.bottom >= window.innerHeight * 0.4){
+          current = section.id;
+        }
+      });
+
+      navLinks.forEach((link)=>{
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    }
+
+    window.addEventListener("scroll", setActiveNav);
+    setActiveNav();
   </script>
 </body>
 </html>
